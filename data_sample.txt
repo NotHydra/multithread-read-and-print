@@ -1,0 +1,10 @@
+Baris data ke-1: informasi penting #1
+Baris data ke-2: informasi penting #2
+Baris data ke-3: informasi penting #3
+Baris data ke-4: informasi penting #4
+Baris data ke-5: informasi penting #5
+Baris data ke-6: informasi penting #6
+Baris data ke-7: informasi penting #7
+Baris data ke-8: informasi penting #8
+Baris data ke-9: informasi penting #9
+Baris data ke-10: informasi penting #10
