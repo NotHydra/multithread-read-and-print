@@ -3,24 +3,24 @@ import queue
 import time
 
 
-def reader_thread(filename: str, data_queue: queue.Queue) -> None:
+def reader_thread(file_name: str, data_queue: queue.Queue) -> None:
     """Thread untuk membaca data dari file baris per baris."""
 
-    print(f"[Reader]  Mulai membaca file: {filename}")
+    print(f"[Reader] Mulai membaca file: {file_name}")
     try:
-        with open(filename, "r") as f:
+        with open(file_name, "r") as f:
             for line_num, line in enumerate(f, 1):
                 data_queue.put((line_num, line.strip()))
 
-                time.sleep(0.1)  # Simulasi proses baca lambat (I/O latency)
+                time.sleep(0.1) # Simulasi proses baca lambat (I/O latency)
 
     except FileNotFoundError:
-        data_queue.put((0, f"ERROR: File '{filename}' tidak ditemukan"))
+        data_queue.put((0, f"ERROR: File '{file_name}' tidak ditemukan"))
 
     finally:
-        data_queue.put(None)  # Sinyal sentinel: pembacaan selesai
+        data_queue.put(None) # Sinyal sentinel: pembacaan selesai
 
-        print("[Reader]  Selesai membaca file.")
+        print("[Reader] Selesai membaca file.")
         print()
 
 
@@ -31,7 +31,7 @@ def printer_thread(data_queue: queue.Queue) -> None:
 
     while True:
         data = data_queue.get()
-        if data is None:  # Terima sinyal sentinel
+        if data is None: # Terima sinyal sentinel
             break
 
         line_num, content = data
@@ -47,7 +47,7 @@ if __name__ == "__main__":
 
     # --- Buat file sampel ---
     print("=" * 55)
-    print("  PROGRAM DUA THREAD (READER & PRINTER)")
+    print("PROGRAM DUA THREAD (READER & PRINTER)")
     print("=" * 55)
     print()
 
@@ -63,21 +63,22 @@ if __name__ == "__main__":
     # --- Inisialisasi queue dan thread ---
     data_queue = queue.Queue()
 
-    t_reader = threading.Thread(
+    thread_reader = threading.Thread(
         target=reader_thread, args=(filename, data_queue), name="ReaderThread"
     )
-    t_printer = threading.Thread(
+
+    thread_printer = threading.Thread(
         target=printer_thread, args=(data_queue,), name="PrinterThread"
     )
 
     # --- Jalankan kedua thread ---
     start = time.time()
 
-    t_reader.start()
-    t_printer.start()
+    thread_reader.start()
+    thread_printer.start()
 
-    t_reader.join()
-    t_printer.join()
+    thread_reader.join()
+    thread_printer.join()
 
     elapsed = time.time() - start
 

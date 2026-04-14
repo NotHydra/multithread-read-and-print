@@ -8,3 +8,13 @@ Baris data ke-7: informasi penting #7
 Baris data ke-8: informasi penting #8
 Baris data ke-9: informasi penting #9
 Baris data ke-10: informasi penting #10
+Baris data ke-11: informasi penting #11
+Baris data ke-12: informasi penting #12
+Baris data ke-13: informasi penting #13
+Baris data ke-14: informasi penting #14
+Baris data ke-15: informasi penting #15
+Baris data ke-16: informasi penting #16
+Baris data ke-17: informasi penting #17
+Baris data ke-18: informasi penting #18
+Baris data ke-19: informasi penting #19
+Baris data ke-20: informasi penting #20
